@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carla Paola Tapasco Hernández | Ingeniería Física &amp; Física Médica</title>
+  <meta
+    name="description"
+    content="Portafolio personal de Carla Paola Tapasco Hernández, estudiante de Ingeniería Física (9.º semestre) y doble titulación en Ingeniería Biológica en la Universidad Nacional de Colombia, Sede Manizales."
+  />
+
+  <!-- Tipografías modernas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       VARIABLES DE DISEÑO (Personaliza los colores aquí)
+       ========================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;       /* Verde azulado biomédico */
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;        /* Azul físico/tecnológico */
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+      --max-width: 1060px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       NAVEGACIÓN
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* =========================================
+       HERO / PORTADA
+       ========================================= */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.08), transparent 38%),
+        radial-gradient(circle at 12% 75%, rgba(15, 118, 110, 0.09), transparent 42%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.45rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Tarjeta de perfil / foto */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .avatar-placeholder {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      overflow: hidden;
+    }
+
+    /* Cuando agregues tu foto real, usa <img src="tu-foto.jpg" alt="Carla Paola Tapasco Hernández" /> dentro de .avatar-placeholder */
+    .avatar-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-stats {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       SECCIONES GENERALES
+       ========================================= */
+    section {
+      padding: 4.25rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.2rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* =========================================
+       SOBRE MÍ
+       ========================================= */
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
+    /* =========================================
+       FORMACIÓN ACADÉMICA
+       ========================================= */
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0.35rem 0 1rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* =========================================
+       EXPERIENCIA
+       ========================================= */
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-period {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .exp-org {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .exp-list {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .exp-list li + li {
+      margin-top: 0.45rem;
+    }
+
+    /* =========================================
+       ÁREA DE INTERÉS Y PROYECTOS
+       ========================================= */
+    .interest-banner {
+      background: linear-gradient(135deg, #0f172a, #115e59);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .interest-banner h3 {
+      color: #ffffff;
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .interest-banner p {
+      color: #cbd5e1;
+      max-width: 72ch;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 0.45rem;
+    }
+
+    /* =========================================
+       HABILIDADES
+       ========================================= */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       CONTACTO Y FOOTER
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--primary);
+    }
+
+    .contact-item small {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item strong {
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       DISEÑO RESPONSIVE (Móviles y tabletas)
+       ========================================= */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 5%;
+        gap: 1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================
+       BARRA DE NAVEGACIÓN
+       ========================================= -->
+  <header>
+    <nav class="container nav" aria-label="Navegación principal">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Carla Tapasco
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#fisica-medica">Física Médica</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================
+         HERO / PRESENTACIÓN PRINCIPAL
+         ========================================= -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Física Médica · Prototipado · Bioingeniería</span>
+          <h1>Carla Paola Tapasco Hernández</h1>
+          <p class="hero-subtitle">
+            Estudiante de <strong>Ingeniería Física (9.º semestre)</strong> con doble titulación en
+            <strong>Ingeniería Biológica (50% de avance)</strong> en la Universidad Nacional de
+            Colombia, Sede Manizales. Apasionada por la <strong>Física Médica</strong> y el
+            desarrollo de soluciones tecnológicas aplicadas a la salud.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Contactar</a>
+            <a href="#experiencia" class="btn btn-secondary">Ver experiencia</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Resumen de perfil">
+          <!-- Reemplaza "CT" por <img src="foto.jpg" alt="Carla Paola Tapasco Hernández" /> cuando tengas tu foto -->
+          <div class="avatar-placeholder" aria-hidden="true">CT</div>
+          <h3>Universidad Nacional de Colombia</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.25rem;">
+            Sede Manizales · Caldas, Colombia
+          </p>
+
+          <div class="profile-stats">
+            <div class="stat">
+              <strong>9.º sem.</strong>
+              <span>Ing. Física</span>
+            </div>
+            <div class="stat">
+              <strong>50%</strong>
+              <span>Ing. Biológica</span>
+            </div>
+            <div class="stat">
+              <strong>10 meses</strong>
+              <span>Prototipado</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SOBRE MÍ
+         ========================================= -->
+    <section id="sobre-mi">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Perfil</p>
+          <h2>Sobre mí</h2>
+        </div>
+        <div class="card about-card">
+          <p>
+            Soy estudiante de noveno semestre de Ingeniería Física y adelanto doble titulación en
+            Ingeniería Biológica en la Universidad Nacional de Colombia, Sede Manizales. Esta
+            formación interdisciplinar me permite integrar el rigor analítico y experimental de la
+            física con la comprensión de los sistemas biológicos.
+          </p>
+          <p>
+            Mi principal área de interés es la <strong>Física Médica</strong>, donde busco aplicar
+            principios físicos, instrumentación y tecnología al diagnóstico, tratamiento y mejora de
+            la atención en salud. Actualmente complemento mi formación académica con 10 meses de
+            experiencia en el <strong>Centro de Prototipado de la Universidad Nacional</strong>,
+            fortaleciendo habilidades prácticas en diseño, fabricación y trabajo colaborativo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         FORMACIÓN ACADÉMICA
+         ========================================= -->
+    <section id="formacion">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Trayectoria académica</p>
+          <h2>Formación</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Ingeniería Física</h3>
+            <p class="edu-meta">
+              Universidad Nacional de Colombia · Sede Manizales · En curso
+            </p>
+            <div class="progress-header">
+              <span>Avance actual</span>
+              <span>9.º semestre</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Ingeniería Biológica (Doble Titulación)</h3>
+            <p class="edu-meta">
+              Universidad Nacional de Colombia · Sede Manizales · En curso
+            </p>
+            <div class="progress-header">
+              <span>Avance actual</span>
+              <span>50%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         EXPERIENCIA
+         ========================================= -->
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Experiencia práctica</p>
+          <h2>Experiencia</h2>
+        </div>
+
+        <article class="card">
+          <div class="exp-header">
+            <h3>Integrante / Apoyo en Prototipado</h3>
+            <span class="exp-period">10 meses · Actualidad</span>
+          </div>
+          <p class="exp-org">Centro de Prototipado — Universidad Nacional de Colombia, Sede Manizales</p>
+          <!-- Personaliza estos puntos con tus funciones y logros específicos -->
+          <ul class="exp-list">
+            <li>
+              Apoyo en el diseño, desarrollo y validación de prototipos funcionales para proyectos
+              académicos, de investigación e innovación.
+            </li>
+            <li>
+              Acompañamiento técnico y manejo de herramientas de fabricación y prototipado
+              (edita este punto con los equipos o software que manejas, por ejemplo: impresión 3D,
+              corte láser, CAD, electrónica o instrumentación).
+            </li>
+            <li>
+              Trabajo interdisciplinar integrando criterios de ingeniería, precisión experimental y
+              resolución práctica de problemas.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================
+         INTERÉS EN FÍSICA MÉDICA Y PROYECTOS
+         ========================================= -->
+    <section id="fisica-medica">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Proyección y proyectos</p>
+          <h2>Física Médica &amp; Proyectos</h2>
+        </div>
+
+        <div class="interest-banner">
+          <h3>Enfoque en Física Médica</h3>
+          <p>
+            Interesada en la convergencia entre la física aplicada, la biología y la ingeniería para
+            aportar en áreas como imágenes médicas, física de radiaciones, dosimetría,
+            instrumentación biomédica y desarrollo de dispositivos médicos.
+          </p>
+        </div>
+
+        <!-- Reemplaza estas 3 tarjetas con tus proyectos universitarios o del Centro de Prototipado -->
+        <div class="grid-3">
+          <article class="card project-card">
+            <div>
+              <span class="project-tag">Prototipado</span>
+              <h3>Proyecto de Prototipado 1</h3>
+              <p>
+                Describe brevemente un prototipo desarrollado en el Centro de Prototipado, el
+                problema que resolvía y las herramientas utilizadas.
+              </p>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <span class="project-tag">Ingeniería Física</span>
+              <h3>Proyecto Académico / Laboratorio</h3>
+              <p>
+                Agrega aquí un proyecto relevante de instrumentación, simulación, procesamiento de
+                señales o análisis de datos físicos.
+              </p>
+            </div>
+          </article>
+
+          <article class="card project-card">
+            <div>
+              <span class="project-tag">Física Médica / Biológica</span>
+              <h3>Investigación o Semillero</h3>
+              <p>
+                Espacio reservado para trabajos de grado, semilleros de investigación o proyectos
+                relacionados con bioingeniería y física médica.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         HABILIDADES
+         ========================================= -->
+    <section id="habilidades">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Competencias</p>
+          <h2>Habilidades y áreas clave</h2>
+        </div>
+
+        <!-- Agrega o quita etiquetas según tus herramientas reales (Python, MATLAB, SolidWorks, etc.) -->
+        <div class="grid-3">
+          <div class="card">
+            <h3>Física y Análisis</h3>
+            <div class="tags">
+              <span class="tag">Modelado físico</span>
+              <span class="tag">Instrumentación</span>
+              <span class="tag">Análisis de datos</span>
+              <span class="tag">Física Médica</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Biología y Salud</h3>
+            <div class="tags">
+              <span class="tag">Sistemas biológicos</span>
+              <span class="tag">Ingeniería Biológica</span>
+              <span class="tag">Enfoque biomédico</span>
+              <span class="tag">Trabajo en laboratorio</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Prototipado</h3>
+            <div class="tags">
+              <span class="tag">Diseño de prototipos</span>
+              <span class="tag">Fabricación digital</span>
+              <span class="tag">Pruebas y validación</span>
+              <span class="tag">Trabajo interdisciplinar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         CONTACTO
+         ========================================= -->
+    <section id="contacto">
+      <div class="container">
+        <div class="card">
+          <div class="section-header" style="margin-bottom: 0.75rem;">
+            <p class="section-eyebrow">Conectemos</p>
+            <h2>Contacto</h2>
+          </div>
+          <p style="color: var(--text-muted);">
+            Abierta a oportunidades académicas, prácticas profesionales, semilleros e investigación
+            en Física Médica, Bioingeniería y Prototipado.
+          </p>
+
+          <!-- Actualiza tus enlaces y correo real -->
+          <div class="contact-grid">
+            <a href="mailto:tu.correo@unal.edu.co" class="contact-item">
+              <small>Correo electrónico</small>
+              <strong>tu.correo@unal.edu.co</strong>
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <small>LinkedIn</small>
+              <strong>linkedin.com/in/carla-tapasco</strong>
+            </a>
+
+            <div class="contact-item">
+              <small>Ubicación</small>
+              <strong>Manizales, Caldas, Colombia</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       PIE DE PÁGINA
+       ========================================= -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Carla Paola Tapasco Hernández · Portafolio Personal</p>
+    </div>
+  </footer>
+
+  <script>
+    // Actualiza automáticamente el año en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú desplegable para dispositivos móviles
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Cierra el menú móvil al hacer clic en un enlace
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
